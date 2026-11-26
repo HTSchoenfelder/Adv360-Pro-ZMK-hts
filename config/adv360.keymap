@@ -6,27 +6,6 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
 
-// Independent layer IDs let either modifier be released first.
-#define SHORTCUT_RIGHT_CTRL 10
-#define SHORTCUT_RIGHT_ALT 11
-#define SHORTCUT_LEFT_CTRL 12
-#define SHORTCUT_LEFT_ALT 13
-
-// Restore Default's character keys on the target hand.
-#define SHORTCUT_RIGHT_BINDINGS \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans     &trans   &trans     &trans \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &kp Y   &kp U   &kp I      &kp O    &kp P      &kp BACKSLASH \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp H   &kp J   &kp K      &kp L    &kp SEMI   &kp SINGLE_QUOTE \
-    &trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans                  &kp N   &kp M   &kp COMMA  &kp DOT  &kp SLASH  &trans \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans     &trans   &trans
-
-#define SHORTCUT_LEFT_BINDINGS \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans \
-    &trans  &kp Q   &kp W   &kp E   &kp R   &kp T   &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans \
-    &trans  &kp A   &kp S   &kp D   &kp F   &kp G   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans \
-    &trans  &kp Z   &kp X   &kp C   &kp V   &kp B                  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans \
-    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans
-
 &lt {
     tapping-term-ms = <150>;
     flavor = "balanced";
@@ -149,7 +128,7 @@
 &none   &none     &none     &none      &none    &none  &none                                        &none      &none             &none              &none         &none     &none      &none
 &none   &sk LALT  &sk LGUI  &sk LCTRL  &none    &none  &none                                        &none      &kp CARET         &kp AMPERSAND      &kp ASTERISK  &kp LPAR  &kp RPAR   &none
 &none   &kp LALT  &kp LGUI  &kp LCTRL  &mo 3    &mo 4  &none  &none  &none       &none   &none      &none      &kp TILDE         &kp MINUS          &kp UNDER     &kp PLUS  &kp EQUAL  &none
-&trans  &shortcut_mod SHORTCUT_RIGHT_CTRL LCTRL  &shortcut_mod SHORTCUT_RIGHT_ALT LALT  &kp ESC  &kp TAB  &sl 5  &none  &none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LBRC  &kp RBRC  &kp GRAVE  &trans
+&trans  &shortcut_mod 10 LCTRL  &shortcut_mod 11 LALT  &kp ESC  &kp TAB  &sl 5  &none  &none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LBRC  &kp RBRC  &kp GRAVE  &trans
 &none   &none     &none     &none      &none           &none  &none  &trans      &trans  &kp ENTER  &kp SPACE                    &none              &none         &none     &none      &none
             >;
         };
@@ -159,7 +138,7 @@
 &none   &none            &none     &none      &none       &none        &none                                              &none  &none     &none      &none      &none      &none  &none
 &none   &kp EXCLAMATION  &kp AT    &kp HASH   &kp DOLLAR  &kp PERCENT  &none                                              &none  &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &none  &none
 &none   &kp LALT         &kp LGUI  &kp LCTRL  &none       &none        &none          &none    &none       &none   &none  &none  &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &none  &none
-&trans  &none            &none     &none      &none       &none                                &none       &none                 &none     &none      &none      &shortcut_mod SHORTCUT_LEFT_CTRL LCTRL  &shortcut_mod SHORTCUT_LEFT_ALT LALT  &trans
+&trans  &none            &none     &none      &none       &none                                &none       &none                 &none     &none      &none      &shortcut_mod 12 LCTRL  &shortcut_mod 13 LALT  &trans
 &none   &none            &none     &none      &none                    &kp BACKSPACE  &kp DEL  &trans      &trans  &none  &none            &none      &none      &none      &none  &none
             >;
         };
@@ -240,22 +219,46 @@
 
         shortcut_right_ctrl {
             display-name = "Ctrl + Right";
-            bindings = <SHORTCUT_RIGHT_BINDINGS>;
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans     &trans   &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &kp Y   &kp U   &kp I      &kp O    &kp P      &kp BACKSLASH
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp H   &kp J   &kp K      &kp L    &kp SEMI   &kp SINGLE_QUOTE
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans                  &kp N   &kp M   &kp COMMA  &kp DOT  &kp SLASH  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans     &trans   &trans
+            >;
         };
 
         shortcut_right_alt {
             display-name = "Alt + Right";
-            bindings = <SHORTCUT_RIGHT_BINDINGS>;
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans     &trans   &trans     &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &kp Y   &kp U   &kp I      &kp O    &kp P      &kp BACKSLASH
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp H   &kp J   &kp K      &kp L    &kp SEMI   &kp SINGLE_QUOTE
+&trans  &trans  &trans  &trans  &trans  &trans                 &trans  &trans                  &kp N   &kp M   &kp COMMA  &kp DOT  &kp SLASH  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans     &trans   &trans
+            >;
         };
 
         shortcut_left_ctrl {
             display-name = "Ctrl + Left";
-            bindings = <SHORTCUT_LEFT_BINDINGS>;
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp Q   &kp W   &kp E   &kp R   &kp T   &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp A   &kp S   &kp D   &kp F   &kp G   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp Z   &kp X   &kp C   &kp V   &kp B                  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans
+            >;
         };
 
         shortcut_left_alt {
             display-name = "Alt + Left";
-            bindings = <SHORTCUT_LEFT_BINDINGS>;
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp Q   &kp W   &kp E   &kp R   &kp T   &trans                                  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp A   &kp S   &kp D   &kp F   &kp G   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp Z   &kp X   &kp C   &kp V   &kp B                  &trans  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans
+            >;
         };
     };
 };
