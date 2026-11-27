@@ -40,6 +40,16 @@
             bindings = <&kp LCTRL>;
             key-positions = <69 42>;
         };
+
+        left_ctrl_alt {
+            bindings = <&kp LC(LALT)>;
+            key-positions = <66 31 30>;
+        };
+
+        right_ctrl_alt {
+            bindings = <&kp LC(LALT)>;
+            key-positions = <69 42 43>;
+        };
     };
 
     keymap {
