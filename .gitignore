@@ -1,8 +1,2 @@
-/.west/
-/bootloader/
 /build/
-/firmware/
-/modules/
-/tools/
-/zephyr/
-/zmk/
+/firmware/*.uf2
