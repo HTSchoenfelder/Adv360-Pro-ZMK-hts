@@ -18,6 +18,20 @@
 };
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        left_lalt {
+            bindings = <&kp LALT>;
+            key-positions = <66 48>;
+        };
+
+        right_lalt {
+            bindings = <&kp LALT>;
+            key-positions = <69 57>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
