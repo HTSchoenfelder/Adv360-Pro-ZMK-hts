@@ -23,22 +23,22 @@
 
         left_lalt {
             bindings = <&kp LALT>;
-            key-positions = <66 30>;
+            key-positions = <66 31>;
         };
 
         right_lalt {
             bindings = <&kp LALT>;
-            key-positions = <69 43>;
+            key-positions = <69 42>;
         };
 
         left_lctrl {
             bindings = <&kp LCTRL>;
-            key-positions = <66 31>;
+            key-positions = <66 30>;
         };
 
         right_lctrl {
             bindings = <&kp LCTRL>;
-            key-positions = <69 42>;
+            key-positions = <69 43>;
         };
 
         left_ctrl_alt {
